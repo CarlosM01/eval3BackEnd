@@ -2,10 +2,7 @@
 POST http://localhost:8000/api/login/
 Content-Type: application/json
 
-{
-  "username": "admin",
-  "password": "admin123"
-}
+
 
 ###
 
@@ -19,24 +16,49 @@ Content-Type: application/json
 
 ###
 
-### Get list of routes (unprotected)
-GET http://localhost:8000/api/rutas/
+### Get list of routes (unprotected) - filter by transport type
+GET http://localhost:8000/api/rutas/?tipo_transporte=aereo
+
+### Search routes by origin
+GET http://localhost:8000/api/rutas/?search=Santiago
+
+### Order routes by distance
+GET http://localhost:8000/api/rutas/?ordering=distancia_km
 
 ###
 
-### Get list of clients (unprotected)
-GET http://localhost:8000/api/clientes/
+### Get list of clients (unprotected) - search by name
+GET http://localhost:8000/api/clientes/?search=Juan
+
+### Order clients by name
+GET http://localhost:8000/api/clientes/?ordering=nombre
 
 ###
 
-### Get list of aircraft (protected - requires Authorization header)
-GET http://localhost:8000/api/aeronaves/
+### Get list of aircraft (protected - requires Authorization header) - filter by status
+GET http://localhost:8000/api/aeronaves/?estado=disponible
+Authorization: Bearer {{access_token}}
+
+### Search aircraft by registration
+GET http://localhost:8000/api/aeronaves/?search=CC-ABC
+Authorization: Bearer {{access_token}}
+
+### Order aircraft by manufacturing year
+GET http://localhost:8000/api/aeronaves/?ordering=anio_fabricacion
 Authorization: Bearer {{access_token}}
 
 ###
 
-### Get list of pilots (protected)
-GET http://localhost:8000/api/pilotos/
+### Get list of pilots (protected) - filter by active status
+GET http://localhost:8000/api/pilotos/?activo=activo
+Authorization: Bearer {{access_token}}
+
+### Search pilots by name
+GET http://localhost:8000/api/pilotos/?search=Juan
+Authorization: Bearer {{access_token}}
+
+### Order pilots by last name
+GET http://localhost:8000/api/pilotos/?ordering=apellido
 Authorization: Bearer {{access_token}}
 
 ###
