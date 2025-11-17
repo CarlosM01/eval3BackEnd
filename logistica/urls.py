@@ -16,6 +16,7 @@ router.register(r'despachos', views.DespachoViewSet)
 router.register(r'cargas', views.CargaViewSet)
 
 urlpatterns = [
+    path('', views.index, name='index'),
     path('login/', views.LoginView.as_view(), name='token_obtain_pair'),
     path('refresh/', views.RefreshTokenView.as_view(), name='token_refresh'),
 ] + router.urls

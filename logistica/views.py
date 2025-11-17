@@ -1,3 +1,4 @@
+from django.shortcuts import render
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
@@ -17,6 +18,9 @@ class LoginView(TokenObtainPairView):
 
 class RefreshTokenView(TokenRefreshView):
     pass
+
+def index(request):
+    return render(request, 'index.html')
 
 class RutaViewSet(viewsets.ModelViewSet):
     queryset = Ruta.objects.all()
