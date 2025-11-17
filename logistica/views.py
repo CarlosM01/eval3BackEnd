@@ -14,15 +14,29 @@ from .serializers import (
 )
 
 class LoginView(TokenObtainPairView):
-    pass
+    """
+    API endpoint para obtener tokens JWT.
+
+    Recibe credenciales de usuario y devuelve access_token y refresh_token.
+    """
 
 class RefreshTokenView(TokenRefreshView):
-    pass
+    """
+    API endpoint para refrescar tokens JWT.
+
+    Recibe un refresh_token válido y devuelve un nuevo access_token.
+    """
 
 def index(request):
     return render(request, 'index.html')
 
 class RutaViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint para gestionar rutas de transporte.
+
+    Permite listar, crear, actualizar y eliminar rutas.
+    Incluye filtros por tipo de transporte, origen y destino.
+    """
     queryset = Ruta.objects.all()
     serializer_class = RutaSerializer
     filterset_fields = ['tipo_transporte', 'origen', 'destino']
@@ -43,6 +57,12 @@ class TipoAeronaveViewSet(viewsets.ModelViewSet):
     ordering_fields = ['capacidad_pasajeros', 'capacidad_carga_kg']
 
 class AeronaveViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint para gestionar aeronaves.
+
+    Requiere autenticación JWT.
+    Permite filtrar por estado, actividad y tipo de aeronave.
+    """
     queryset = Aeronave.objects.all()
     serializer_class = AeronaveSerializer
     permission_classes = [IsAuthenticated]
