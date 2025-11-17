@@ -1,0 +1,81 @@
+### Login to get JWT tokens
+POST http://localhost:8000/api/login/
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+
+### Refresh access token
+POST http://localhost:8000/api/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{refresh_token}}"
+}
+
+###
+
+### Get list of routes (unprotected)
+GET http://localhost:8000/api/rutas/
+
+###
+
+### Get list of clients (unprotected)
+GET http://localhost:8000/api/clientes/
+
+###
+
+### Get list of aircraft (protected - requires Authorization header)
+GET http://localhost:8000/api/aeronaves/
+Authorization: Bearer {{access_token}}
+
+###
+
+### Get list of pilots (protected)
+GET http://localhost:8000/api/pilotos/
+Authorization: Bearer {{access_token}}
+
+###
+
+### Get list of drivers (protected)
+GET http://localhost:8000/api/conductores/
+Authorization: Bearer {{access_token}}
+
+###
+
+### Get list of vehicles (protected)
+GET http://localhost:8000/api/vehiculos/
+Authorization: Bearer {{access_token}}
+
+###
+
+### Get list of dispatches (protected)
+GET http://localhost:8000/api/despachos/
+Authorization: Bearer {{access_token}}
+
+###
+
+### Get list of loads (protected)
+GET http://localhost:8000/api/cargas/
+Authorization: Bearer {{access_token}}
+
+###
+
+### Get list of aircraft types (unprotected)
+GET http://localhost:8000/api/tipos-aeronave/
+
+###
+
+### Get list of certificates (unprotected)
+GET http://localhost:8000/api/certificados/
+
+###
+
+### Get list of pilot certificates (unprotected)
+GET http://localhost:8000/api/piloto-certificados/
+
+###

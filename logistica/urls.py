@@ -1,3 +1,4 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 from . import views
 
@@ -14,4 +15,7 @@ router.register(r'vehiculos', views.VehiculoViewSet)
 router.register(r'despachos', views.DespachoViewSet)
 router.register(r'cargas', views.CargaViewSet)
 
-urlpatterns = router.urls
+urlpatterns = [
+    path('login/', views.LoginView.as_view(), name='token_obtain_pair'),
+    path('refresh/', views.RefreshTokenView.as_view(), name='token_refresh'),
+] + router.urls
