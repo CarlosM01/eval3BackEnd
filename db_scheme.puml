@@ -1,0 +1,145 @@
+@startuml
+' Definición de Entidades
+
+entity Ruta {
+  + id : int <<PK>>
+  --
+  origen : string
+  destino : string
+  tipo_transporte : ENUM('aereo', 'terrestre', 'maritimo')
+  distancia_km : float
+}
+
+entity Cliente {
+  + id : int <<PK>>
+  --
+  nombre : string
+  contacto : string
+}
+
+entity Carga {
+  + id : int <<PK>>
+  --
+  descripcion : string
+  peso_kg : DECIMAL
+  tipo : string
+  valor : DECIMAL
+  # cliente_id : int <<FK>>
+  # despacho_id : int <<FK>>
+}
+
+entity Tipo_Aeronave {
+  + id : int <<PK>>
+  --
+  nombre : string <<UNIQUE>>
+  marca : string
+  modelo : string
+  capacidad_pasajeros : int
+  capacidad_carga_kg : DECIMAL
+}
+
+entity Aeronave {
+  + id : int <<PK>>
+  --
+  matricula : string <<UNIQUE>>
+  estado : ENUM('disponible', 'en_mantenimiento', 'en_vuelo', 'fuera_de_servicio')
+  tripulacion : int
+  anio_fabricacion : int
+  horas_vuelo : int
+  fecha_ultimo_mantenimiento : date
+  # tipo_aeronave_id : int <<FK>>
+  activo : ENUM('activo', 'inactivo')
+}
+
+entity Certificado {
+  + id : int <<PK>>
+  --
+  nombre : string <<UNIQUE>>
+  descripcion : string
+}
+
+entity Piloto {
+  + id : int <<PK>>
+  --
+  nombre : string
+  apellido : string
+  rut : string <<UNIQUE>>
+  activo : ENUM('activo', 'inactivo')
+}
+
+entity Piloto_Certificado {
+  + piloto_id : int <<FK>>
+  + certificado_id : int <<FK>>
+  --
+  fecha_obtencion : date
+}
+
+entity Conductor {
+  + id : int <<PK>>
+  --
+  nombre : string
+  apellido : string
+  rut : string <<UNIQUE>>
+  activo : ENUM('activo', 'inactivo')
+}
+
+entity Vehiculo {
+  + id : int <<PK>>
+  --
+  patente : string <<UNIQUE>>
+  tipo : ENUM('camion', 'furgon', 'bus')
+  capacidad_carga_kg : DECIMAL
+  activo : ENUM('activo', 'inactivo')
+}
+
+entity Despacho {
+  + id : int <<PK>>
+  --
+  fecha_despacho : DATETIME
+  estado : ENUM('pending', 'in_progress', 'completed') <<CHECK>>
+  costo_estimado : float
+  hora_estimada_llegada : TIME
+  notas : string
+  --
+  # conductor_id : int <<FK>>
+  # piloto_id : int <<FK>>
+  # aeronave_id : int <<FK>>
+  # vehiculo_id : int <<FK>>
+  # ruta_id : int <<FK>>
+}
+
+' Relaciones (Generalmente 1 a Muchos)
+
+' Ruta a Despacho
+Ruta "1" -- "0..*" Despacho : sigue
+
+' Cliente a Carga
+Cliente "1" -- "0..*" Carga : solicita
+
+' Despacho a Carga
+Despacho "1" -- "0..*" Carga : contiene
+
+' Conductor a Despacho
+Conductor "1" -- "0..*" Despacho : transporta
+
+' Piloto a Despacho
+Piloto "1" -- "0..*" Despacho : pilota
+
+' Piloto a Certificado (many-to-many)
+Piloto "1" -- "0..*" Piloto_Certificado : obtiene
+Certificado "1" -- "0..*" Piloto_Certificado : otorga
+
+' Tipo_Aeronave a Aeronave
+Tipo_Aeronave "1" -- "0..*" Aeronave : clasifica
+
+' Aeronave a Despacho
+Aeronave "1" -- "0..*" Despacho : usa
+
+' Vehiculo a Despacho
+Vehiculo "1" -- "0..*" Despacho : asigna
+
+' Notas de índices recomendados:
+' - Índice en Despacho.fecha_despacho para consultas por fecha
+' - Índice en FKs de Despacho para joins eficientes
+
+@enduml
